@@ -1,0 +1,1482 @@
+.contacts {
+    background: var(--color-deep-green);
+    position: relative;
+    overflow: hidden;
+    padding: 6rem 0;
+}
+
+.contacts::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 20% 80%, rgba(45, 74, 62, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 5rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.section-title .subtitle {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-gold);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 1rem;
+    opacity: 0.9;
+}
+
+.section-title h2 {
+    color: var(--color-ivory);
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    line-height: 1.1;
+}
+
+.section-description {
+    color: rgba(245, 245, 240, 0.7);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin: 0;
+    font-weight: 300;
+}
+
+/* Основной контент */
+.contacts-content {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4rem;
+    margin-bottom: 5rem;
+}
+
+/* Контактная информация */
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.contact-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    border-radius: 24px;
+    padding: 2.5rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        135deg,
+        transparent 0%,
+        rgba(212, 175, 55, 0.02) 50%,
+        transparent 100%
+    );
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.contact-card:hover::before {
+    opacity: 1;
+}
+
+.contact-card:hover {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(212, 175, 55, 0.2);
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-dark);
+}
+
+.contact-header {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    position: relative;
+}
+
+.header-content {
+    margin-bottom: 1rem;
+}
+
+.contact-title {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-ivory);
+    margin: 0 0 1rem 0;
+    line-height: 1.2;
+}
+
+.contact-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.rating-stars {
+    color: var(--color-gold);
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+}
+
+.rating-value {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-ivory);
+}
+
+.rating-reviews {
+    font-size: 0.85rem;
+    color: rgba(212, 175, 55, 0.6);
+}
+
+.header-decoration {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.decoration-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, 
+        transparent, 
+        var(--color-gold), 
+        transparent
+    );
+}
+
+.decoration-diamond {
+    width: 8px;
+    height: 8px;
+    background: var(--color-gold);
+    transform: rotate(45deg);
+}
+
+/* Контактные детали */
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.01);
+    border-radius: 12px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.contact-item:hover {
+    background: rgba(212, 175, 55, 0.03);
+    border-color: rgba(212, 175, 55, 0.1);
+}
+
+.contact-icon {
+    color: var(--color-gold);
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: 12px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.contact-text {
+    flex: 1;
+}
+
+.contact-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-gold);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+    opacity: 0.9;
+}
+
+.contact-value {
+    color: var(--color-ivory);
+    font-size: 1.05rem;
+    line-height: 1.5;
+    margin-bottom: 0.3rem;
+}
+
+.contact-subvalue {
+    font-size: 0.85rem;
+    color: rgba(245, 245, 240, 0.6);
+    line-height: 1.4;
+}
+
+.phone-link {
+    color: var(--color-ivory);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.phone-link:hover {
+    color: var(--color-gold);
+}
+
+.hours-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.hours-row:last-child {
+    margin-bottom: 0;
+}
+
+.hours-days {
+    color: var(--color-ivory);
+    font-weight: 500;
+}
+
+.hours-time {
+    color: var(--color-gold);
+    font-weight: 600;
+}
+
+/* Действия */
+.contact-actions {
+    margin-top: 2.5rem;
+}
+
+.actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-align: left;
+    width: 100%;
+}
+
+.action-btn:hover {
+    background: rgba(212, 175, 55, 0.05);
+    border-color: var(--color-gold);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-gold);
+}
+
+.btn-icon-wrapper {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: 10px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.action-btn:hover .btn-icon-wrapper {
+    background: rgba(212, 175, 55, 0.2);
+    transform: scale(1.1);
+}
+
+.btn-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.btn-title {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-ivory);
+    margin-bottom: 0.2rem;
+    line-height: 1.2;
+}
+
+.btn-subtitle {
+    display: block;
+    font-size: 0.8rem;
+    color: rgba(212, 175, 55, 0.8);
+    line-height: 1.2;
+}
+
+/* Соцсети */
+.social-section {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    border-radius: 24px;
+    padding: 2.5rem;
+}
+
+.social-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.social-title {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-gold);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+}
+
+.social-decoration {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, 
+        var(--color-gold), 
+        transparent
+    );
+    opacity: 0.3;
+}
+
+.social-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+}
+
+.social-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem 1rem;
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid rgba(212, 175, 55, 0.05);
+    border-radius: 16px;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.social-card:hover {
+    background: rgba(212, 175, 55, 0.05);
+    border-color: rgba(212, 175, 55, 0.2);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-gold);
+}
+
+.social-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: 12px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    margin-bottom: 1rem;
+    color: var(--color-gold);
+    transition: all 0.3s ease;
+}
+
+.social-card:hover .social-icon {
+    background: rgba(212, 175, 55, 0.2);
+    transform: scale(1.1);
+}
+
+.social-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-ivory);
+    margin-bottom: 0.3rem;
+    text-align: center;
+}
+
+.social-followers {
+    font-size: 0.8rem;
+    color: rgba(245, 245, 240, 0.6);
+    text-align: center;
+}
+
+/* Секция бронирования */
+.booking-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.booking-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    border-radius: 24px;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.booking-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        135deg,
+        transparent 0%,
+        rgba(212, 175, 55, 0.02) 50%,
+        transparent 100%
+    );
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.booking-card:hover::before {
+    opacity: 1;
+}
+
+.booking-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.header-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.booking-title {
+    font-family: var(--font-serif);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--color-ivory);
+    margin: 0 0 1rem 0;
+    line-height: 1.2;
+}
+
+.booking-subtitle {
+    color: rgba(245, 245, 240, 0.7);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* Форма бронирования */
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.form-group {
+    position: relative;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+    width: 100%;
+    padding: 1.2rem 1.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    border-radius: 12px;
+    color: var(--color-ivory);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+    outline: none;
+    border-color: var(--color-gold);
+    background: rgba(212, 175, 55, 0.05);
+}
+
+.form-label {
+    position: absolute;
+    top: 1.2rem;
+    left: 1.5rem;
+    color: rgba(245, 245, 240, 0.6);
+    font-size: 1rem;
+    font-weight: 400;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.form-input:focus + .form-label,
+.form-input:not(:placeholder-shown) + .form-label,
+.form-select:valid + .form-label,
+.form-textarea:focus + .form-label,
+.form-textarea:not(:placeholder-shown) + .form-label {
+    top: -0.6rem;
+    left: 0.8rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-gold);
+    background: var(--color-deep-green);
+    padding: 0 0.5rem;
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 100px;
+    max-height: 200px;
+}
+
+.form-select {
+    appearance: none;
+    cursor: pointer;
+}
+
+.select-arrow {
+    position: absolute;
+    top: 50%;
+    right: 1.5rem;
+    transform: translateY(-50%);
+    color: var(--color-gold);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.input-border {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    transition: border-color 0.3s ease;
+    pointer-events: none;
+}
+
+.form-input:focus ~ .input-border,
+.form-select:focus ~ .input-border,
+.form-textarea:focus ~ .input-border {
+    border-color: var(--color-gold);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+/* Кнопка отправки */
+.submit-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.2rem;
+    background: var(--color-gold);
+    border: 1px solid var(--color-gold);
+    border-radius: 12px;
+    color: var(--color-deep-green);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-top: 1rem;
+}
+
+.submit-btn:hover:not(:disabled) {
+    background: var(--color-warm-gold);
+    border-color: var(--color-warm-gold);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-gold);
+}
+
+.submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.btn-text {
+    font-size: 1.05rem;
+}
+
+.btn-icon svg {
+    transition: transform 0.3s ease;
+}
+
+.submit-btn:hover:not(:disabled) .btn-icon svg {
+    transform: translateX(3px);
+}
+
+.loading-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--color-deep-green);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Подвал формы */
+.form-footer {
+    margin-top: 1.5rem;
+}
+
+.privacy-note {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: rgba(245, 245, 240, 0.5);
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.privacy-note svg {
+    color: rgba(212, 175, 55, 0.5);
+    flex-shrink: 0;
+}
+
+/* Особенности бронирования */
+.booking-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    border-radius: 16px;
+    transition: all 0.3s ease;
+}
+
+.feature:hover {
+    background: rgba(212, 175, 55, 0.03);
+    border-color: rgba(212, 175, 55, 0.2);
+    transform: translateY(-2px);
+}
+
+.feature-icon {
+    color: var(--color-gold);
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: 12px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.feature:hover .feature-icon {
+    background: rgba(212, 175, 55, 0.2);
+    transform: scale(1.1);
+}
+
+.feature-content {
+    flex: 1;
+}
+
+.feature-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-ivory);
+    margin-bottom: 0.3rem;
+    line-height: 1.2;
+}
+
+.feature-description {
+    font-size: 0.85rem;
+    color: rgba(245, 245, 240, 0.6);
+    line-height: 1.4;
+}
+
+/* Секция карты */
+.map-section {
+    margin-top: 5rem;
+}
+
+.map-header {
+    margin-bottom: 2.5rem;
+    text-align: center;
+}
+
+.map-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-ivory);
+    margin: 0 0 1rem 0;
+    line-height: 1.2;
+}
+
+.map-title svg {
+    color: var(--color-gold);
+}
+
+.map-description {
+    color: rgba(245, 245, 240, 0.7);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.map-container {
+    position: relative;
+    height: 450px;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    box-shadow: var(--shadow-dark);
+}
+
+.map-overlay {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.map-info-card {
+    background: rgba(12, 26, 26, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 16px;
+    padding: 1.5rem;
+    width: 300px;
+    pointer-events: auto;
+}
+
+.info-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+.info-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: 12px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    color: var(--color-gold);
+}
+
+.info-content {
+    flex: 1;
+}
+
+.info-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-ivory);
+    margin-bottom: 0.3rem;
+}
+
+.info-subtitle {
+    font-size: 0.9rem;
+    color: rgba(245, 245, 240, 0.6);
+}
+
+.info-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.map-action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.8rem 1rem;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 8px;
+    color: var(--color-ivory);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.map-action-btn:hover {
+    background: rgba(212, 175, 55, 0.2);
+    border-color: var(--color-gold);
+    transform: translateX(3px);
+}
+
+.map-action-btn svg {
+    color: var(--color-gold);
+    transition: transform 0.3s ease;
+}
+
+.map-action-btn:hover svg {
+    transform: translateX(3px);
+}
+
+.map-placeholder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, 
+        var(--color-deep-green), 
+        var(--color-forest-green)
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.map-marker {
+    position: relative;
+}
+
+.marker-pulse {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    background: rgba(212, 175, 55, 0.2);
+    border-radius: 50%;
+    animation: pulse 2s ease-out infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: translate(-50%, -50%) scale(0.8);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 0;
+    }
+}
+
+.marker-icon {
+    position: relative;
+    z-index: 2;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Адаптивность */
+@media (max-width: 1200px) {
+    .contacts-content {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+    
+    .booking-features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 1024px) {
+    .contacts {
+        padding: 5rem 0;
+    }
+    
+    .section-title h2 {
+        font-size: 2.5rem;
+    }
+    
+    .contact-card,
+    .booking-card,
+    .social-section {
+        padding: 2rem;
+    }
+    
+    .map-container {
+        height: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .contacts {
+        padding: 4rem 0;
+    }
+    
+    .section-title h2 {
+        font-size: 2.2rem;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .actions-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .booking-features {
+        grid-template-columns: 1fr;
+    }
+    
+    .map-header {
+        text-align: left;
+    }
+    
+    .map-title {
+        justify-content: flex-start;
+    }
+    
+    .map-overlay {
+        top: 1rem;
+        left: 1rem;
+        right: 1rem;
+    }
+    
+    .map-info-card {
+        width: auto;
+    }
+    
+    .map-container {
+        height: 350px;
+    }
+}
+
+@media (max-width: 640px) {
+    .contact-header {
+        text-align: center;
+    }
+    
+    .header-decoration {
+        justify-content: center;
+    }
+    
+    .contact-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .contact-icon {
+        align-self: center;
+    }
+    
+    .social-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .booking-header {
+        text-align: left;
+    }
+    
+    .header-decoration {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-title h2 {
+        font-size: 1.8rem;
+    }
+    
+    .contact-title {
+        font-size: 1.6rem;
+    }
+    
+    .booking-title {
+        font-size: 1.8rem;
+    }
+    
+    .social-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .map-container {
+        height: 300px;
+    }
+    
+    .map-info-card {
+        padding: 1rem;
+    }
+    
+    .info-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    
+    .map-action-btn {
+        flex: 1;
+        min-width: 120px;
+    }
+}
+
+/* Анимации */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.contact-card,
+.booking-card,
+.social-section,
+.map-section {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+}
+
+.contact-card { animation-delay: 0.1s; }
+.social-section { animation-delay: 0.2s; }
+.booking-card { animation-delay: 0.3s; }
+.map-section { animation-delay: 0.4s; }
+
+/* ДОБАВЬ ЭТИ СТИЛИ К СУЩЕСТВУЮЩИМ */
+
+/* Карта */
+.map-section {
+    margin-top: 5rem;
+}
+
+.map-header {
+    margin-bottom: 2.5rem;
+    text-align: center;
+}
+
+.map-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-ivory);
+    margin: 0 0 1rem 0;
+    line-height: 1.2;
+}
+
+.map-title svg {
+    color: var(--color-gold);
+}
+
+.map-description {
+    color: rgba(245, 245, 240, 0.7);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.map-container {
+    position: relative;
+    height: 500px;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    box-shadow: var(--shadow-dark);
+    background: #000;
+}
+
+.map-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    filter: brightness(0.8) contrast(1.1);
+}
+
+.map-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        135deg,
+        rgba(12, 26, 26, 0.6) 0%,
+        rgba(12, 26, 26, 0.3) 100%
+    );
+}
+
+.map-marker-wrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -100%);
+    z-index: 2;
+}
+
+.map-marker {
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.map-marker:hover {
+    transform: scale(1.1);
+}
+
+.marker-pulse {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px;
+    height: 120px;
+    background: rgba(212, 175, 55, 0.2);
+    border-radius: 50%;
+    animation: pulse 2.5s ease-out infinite;
+}
+
+.marker-icon {
+    position: relative;
+    z-index: 2;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
+}
+
+.map-controls {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    right: 2rem;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.map-address-card {
+    background: rgba(12, 26, 26, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 16px;
+    padding: 1.5rem;
+    max-width: 300px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    animation: slideIn 0.5s ease-out;
+}
+
+.address-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: 12px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    color: var(--color-gold);
+    flex-shrink: 0;
+}
+
+.address-info {
+    flex: 1;
+}
+
+.address-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-ivory);
+    margin-bottom: 0.3rem;
+    line-height: 1.2;
+}
+
+.address-text {
+    font-size: 0.9rem;
+    color: rgba(245, 245, 240, 0.7);
+    line-height: 1.4;
+}
+
+.map-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-end;
+}
+
+.map-open-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem 1.5rem;
+    background: var(--color-gold);
+    border: 1px solid var(--color-gold);
+    border-radius: 12px;
+    color: var(--color-deep-green);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+}
+
+.map-open-btn:hover {
+    background: var(--color-warm-gold);
+    border-color: var(--color-warm-gold);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(212, 175, 55, 0.4);
+}
+
+.map-open-btn svg {
+    color: var(--color-deep-green);
+}
+
+.map-app-buttons {
+    display: flex;
+    gap: 0.8rem;
+}
+
+.map-app-btn {
+    padding: 0.7rem 1.2rem;
+    background: rgba(12, 26, 26, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 8px;
+    color: var(--color-ivory);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.map-app-btn:hover {
+    background: rgba(212, 175, 55, 0.2);
+    border-color: var(--color-gold);
+    transform: translateY(-1px);
+}
+
+@keyframes pulse {
+    0% {
+        transform: translate(-50%, -50%) scale(0.8);
+        opacity: 1;
+    }
+    70% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1.4);
+        opacity: 0;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Адаптивность для карты */
+@media (max-width: 1024px) {
+    .map-container {
+        height: 450px;
+    }
+    
+    .map-controls {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    
+    .map-buttons {
+        width: 100%;
+        align-items: stretch;
+    }
+    
+    .map-app-buttons {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .map-container {
+        height: 400px;
+    }
+    
+    .map-controls {
+        top: 1.5rem;
+        left: 1.5rem;
+        right: 1.5rem;
+    }
+    
+    .map-address-card {
+        max-width: 100%;
+    }
+    
+    .map-open-btn {
+        padding: 0.9rem 1.2rem;
+        font-size: 0.95rem;
+    }
+    
+    .map-app-btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .map-container {
+        height: 350px;
+    }
+    
+    .map-controls {
+        top: 1rem;
+        left: 1rem;
+        right: 1rem;
+    }
+    
+    .map-address-card {
+        padding: 1rem;
+    }
+    
+    .address-icon {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .address-title {
+        font-size: 1rem;
+    }
+    
+    .address-text {
+        font-size: 0.85rem;
+    }
+    
+    .map-app-buttons {
+        flex-direction: column;
+    }
+    
+    .map-app-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .map-container {
+        height: 300px;
+    }
+    
+    .map-title {
+        font-size: 1.8rem;
+    }
+    
+    .map-description {
+        font-size: 1rem;
+    }
+    
+    .marker-pulse {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .marker-icon {
+        width: 24px;
+        height: 24px;
+    }
+}
