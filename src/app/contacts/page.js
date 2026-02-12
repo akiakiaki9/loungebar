@@ -17,6 +17,7 @@ const ContactsPage = () => {
         room: 'none',
         message: ''
     });
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
     const rooms = [
         {
@@ -59,19 +60,29 @@ const ContactsPage = () => {
 
     const currentRoom = rooms[activeRoom];
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        console.log('Form submitted:', formData);
-        alert('Заявка отправлена! Мы свяжемся с вами в течение 15 минут.');
-        setFormData({
-            name: '',
-            phone: '',
-            date: '',
-            time: '20:00',
-            guests: '2',
-            room: 'none',
-            message: ''
-        });
+        setIsSubmitting(true);
+
+        try {
+            console.log('Form submitted:', formData);
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            alert('Заявка отправлена! Мы свяжемся с вами в течение 15 минут.');
+            setFormData({
+                name: '',
+                phone: '',
+                date: '',
+                time: '20:00',
+                guests: '2',
+                room: 'none',
+                message: ''
+            });
+        } catch (error) {
+            console.error('Error submitting form:', error);
+            alert('Произошла ошибка при отправке. Пожалуйста, попробуйте еще раз.');
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     const handleChange = (e) => {
@@ -376,7 +387,7 @@ const ContactsPage = () => {
                             <form ref={formRef} onSubmit={handleSubmit} className="booking-form">
                                 <div className="form-row">
                                     <div className="form-group">
-                                        <label htmlFor="name" className="form-label">Имя *</label>
+                                        <label htmlFor="name" className="form-label">Имя</label>
                                         <input
                                             type="text"
                                             id="name"
@@ -390,7 +401,7 @@ const ContactsPage = () => {
                                     </div>
 
                                     <div className="form-group">
-                                        <label htmlFor="phone" className="form-label">Телефон *</label>
+                                        <label htmlFor="phone" className="form-label">Телефон</label>
                                         <input
                                             type="tel"
                                             id="phone"
@@ -406,7 +417,7 @@ const ContactsPage = () => {
 
                                 <div className="form-row">
                                     <div className="form-group">
-                                        <label htmlFor="date" className="form-label">Дата *</label>
+                                        <label htmlFor="date" className="form-label">Дата</label>
                                         <input
                                             type="date"
                                             id="date"
@@ -420,7 +431,7 @@ const ContactsPage = () => {
                                     </div>
 
                                     <div className="form-group">
-                                        <label htmlFor="time" className="form-label">Время *</label>
+                                        <label htmlFor="time" className="form-label">Время</label>
                                         <select
                                             id="time"
                                             name="time"
@@ -440,7 +451,7 @@ const ContactsPage = () => {
                                     </div>
 
                                     <div className="form-group">
-                                        <label htmlFor="guests" className="form-label">Гостей *</label>
+                                        <label htmlFor="guests" className="form-label">Гостей</label>
                                         <select
                                             id="guests"
                                             name="guests"
@@ -494,11 +505,20 @@ const ContactsPage = () => {
                                 </div>
 
                                 <div className="form-actions">
-                                    <button type="submit" className="btn btn-primary form-submit">
-                                        <span>Отправить заявку</span>
-                                        <svg className="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
-                                            <path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 9L11 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                                        </svg>
+                                    <button 
+                                        type="submit" 
+                                        className="btn btn-primary form-submit"
+                                        disabled={isSubmitting}
+                                    >
+                                        <span>{isSubmitting ? 'Отправка...' : 'Отправить заявку'}</span>
+                                        {!isSubmitting && (
+                                            <svg className="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                                <path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 9L11 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                            </svg>
+                                        )}
+                                        {isSubmitting && (
+                                            <div className="loading-spinner"></div>
+                                        )}
                                     </button>
 
                                     <p className="form-note">

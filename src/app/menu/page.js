@@ -11,6 +11,7 @@ const MenuPage = () => {
     const [activeCategory, setActiveCategory] = useState('cocktails');
     const [activeGallery, setActiveGallery] = useState('interior');
     const [isTransitioning, setIsTransitioning] = useState(false);
+    const [isGalleryTransitioning, setIsGalleryTransitioning] = useState(false);
     const menuRef = useRef(null);
     const galleryRef = useRef(null);
 
@@ -81,7 +82,7 @@ const MenuPage = () => {
                 ingredients: ['Премиальная водка', 'Голубой кюрасао', 'Свежий лимон', 'Яичный белок', 'Ангостура']
             },
         ],
-        hookahs: [
+        hookah: [
             { 
                 name: 'Dark Side Premium', 
                 price: '2800', 
@@ -245,6 +246,18 @@ const MenuPage = () => {
         }, 300);
     };
 
+    const handleGalleryChange = (galleryId) => {
+        if (activeGallery === galleryId || isGalleryTransitioning) return;
+        
+        setIsGalleryTransitioning(true);
+        setTimeout(() => {
+            setActiveGallery(galleryId);
+            setTimeout(() => {
+                setIsGalleryTransitioning(false);
+            }, 400);
+        }, 100);
+    };
+
     return (
         <div className="menu-page-wrapper">
             <Navbar />
@@ -384,7 +397,7 @@ const MenuPage = () => {
                     </div>
                 </section>
 
-                {/* Галерея с улучшенными эффектами */}
+                {/* Галерея с улучшенными эффектами и плавным переключением */}
                 <section ref={galleryRef} id="gallery-section" className="gallery-section">
                     <div className="container">
                         <div className="section-header">
@@ -401,57 +414,76 @@ const MenuPage = () => {
                                 <button
                                     key={gallery.id}
                                     className={`gallery-tab ${activeGallery === gallery.id ? 'active' : ''}`}
-                                    onClick={() => setActiveGallery(gallery.id)}
+                                    onClick={() => handleGalleryChange(gallery.id)}
                                 >
                                     {gallery.name}
                                 </button>
                             ))}
                         </div>
 
-                        <div className="gallery-grid">
-                            {getCurrentPhotos().map((photo, index) => (
-                                <div key={index} className="gallery-item hover-zoom">
-                                    <div className="gallery-image-wrapper">
-                                        <img
-                                            src={photo}
-                                            alt={`${activeGallery} ${index + 1}`}
-                                            className="gallery-image"
-                                            loading="lazy"
-                                        />
-                                        <div className="image-overlay"></div>
-                                        <div className="gallery-item-number">0{index + 1}</div>
+                        <div className={`gallery-grid-container ${isGalleryTransitioning ? 'gallery-transitioning' : ''}`}>
+                            <div className="gallery-grid">
+                                {getCurrentPhotos().map((photo, index) => (
+                                    <div key={index} className="gallery-item hover-zoom">
+                                        <div className="gallery-image-wrapper">
+                                            <img
+                                                src={photo}
+                                                alt={`${activeGallery} ${index + 1}`}
+                                                className="gallery-image"
+                                                loading="lazy"
+                                            />
+                                            <div className="image-overlay">
+                                                <span className="gallery-number">0{index + 1}</span>
+                                            </div>
+                                        </div>
                                     </div>
-                                </div>
-                            ))}
+                                ))}
+                            </div>
                         </div>
 
                         <div className="gallery-features">
-                            <div className="feature">
-                                <div className="feature-icon">🏛️</div>
+                            <div className="feature-card">
+                                <div className="feature-icon-wrapper">
+                                    <div className="feature-icon">🏛️</div>
+                                    <div className="feature-glow"></div>
+                                </div>
                                 <div className="feature-content">
                                     <div className="feature-number">500 м²</div>
                                     <div className="feature-label">Общая площадь</div>
                                 </div>
+                                <div className="feature-decoration"></div>
                             </div>
 
-                            <div className="feature-divider"></div>
+                            <div className="feature-divider">
+                                <div className="divider-diamond"></div>
+                            </div>
 
-                            <div className="feature">
-                                <div className="feature-icon">🎨</div>
+                            <div className="feature-card">
+                                <div className="feature-icon-wrapper">
+                                    <div className="feature-icon">🎨</div>
+                                    <div className="feature-glow"></div>
+                                </div>
                                 <div className="feature-content">
                                     <div className="feature-number">Эксклюзив</div>
                                     <div className="feature-label">Дизайн проект</div>
                                 </div>
+                                <div className="feature-decoration"></div>
                             </div>
 
-                            <div className="feature-divider"></div>
+                            <div className="feature-divider">
+                                <div className="divider-diamond"></div>
+                            </div>
 
-                            <div className="feature">
-                                <div className="feature-icon">🛋️</div>
+                            <div className="feature-card">
+                                <div className="feature-icon-wrapper">
+                                    <div className="feature-icon">🛋️</div>
+                                    <div className="feature-glow"></div>
+                                </div>
                                 <div className="feature-content">
                                     <div className="feature-number">5</div>
                                     <div className="feature-label">Отдельных зон</div>
                                 </div>
+                                <div className="feature-decoration"></div>
                             </div>
                         </div>
                     </div>

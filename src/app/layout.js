@@ -1,3 +1,4 @@
+import PageLoader from "./PageLoader";
 import "./styles/globals.css";
 
 export const metadata = {
@@ -49,6 +50,7 @@ export default function RootLayout({ children }) {
     <html lang="ru">
       <body>
         {children}
+        <PageLoader />
       </body>
     </html>
   );
